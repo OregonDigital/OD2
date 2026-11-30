@@ -11,13 +11,13 @@ module OregonDigital
         # rubocop:disable Metrics/MethodLength
         def work_show_ability
           can :show, [ActiveFedora::Base, Hyrax::Resource] do |record|
-            show_record?(record)
+            record.visibility == Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC || show_record?(record)
           end
           can :read, SolrDocument do |solr_doc|
-            read_doc?(solr_doc)
+            solr_doc.visibility == Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC || read_doc?(solr_doc)
           end
 
-          cannot(%i[show], [FileSet, Hyrax::Resource]) unless current_user.role?(self.class.manager_permission_roles)
+          cannot(%i[show], [FileSet, Hyrax::Resource], visibility: Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PRIVATE) unless current_user.role?(self.class.manager_permission_roles)
           cannot(%i[show], SolrDocument, visibility: 'osu') unless osu_allowed?
           cannot(%i[show], SolrDocument, visibility: 'uo') unless uo_allowed?
           cannot(%i[show], [ActiveFedora::Base, Hyrax::Resource], visibility: 'osu') unless osu_allowed?
