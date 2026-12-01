@@ -11,10 +11,10 @@ module OregonDigital
         # rubocop:disable Metrics/MethodLength
         def work_show_ability
           can :show, [ActiveFedora::Base, Hyrax::Resource] do |record|
-            record.visibility == Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC || show_record?(record)
+            show_record?(record)
           end
           can :read, SolrDocument do |solr_doc|
-            solr_doc.visibility == Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC || read_doc?(solr_doc)
+            read_doc?(solr_doc)
           end
 
           cannot(%i[show], [FileSet, Hyrax::Resource], visibility: Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PRIVATE) unless current_user.role?(self.class.manager_permission_roles)
@@ -35,6 +35,8 @@ module OregonDigital
         end
 
         def show_record?(record)
+          return true if record.visibility == Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC
+
           if Hyrax::ResourceStatus.new(resource: record).inactive?
             current_user.role?(self.class.admin_permission_roles) && in_depositors_collection?(record.edit_users)
           else
@@ -43,6 +45,8 @@ module OregonDigital
         end
 
         def read_doc?(solr_doc)
+          return true if solr_doc.visibility == Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC
+
           if solr_doc.suppressed?
             current_user.role?(self.class.admin_permission_roles) && in_depositors_collection?(solr_doc.edit_people)
           else
