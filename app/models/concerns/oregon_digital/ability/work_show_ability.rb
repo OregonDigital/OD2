@@ -17,7 +17,7 @@ module OregonDigital
             read_doc?(solr_doc)
           end
 
-          cannot(%i[show], [FileSet, Hyrax::Resource]) unless current_user.role?(self.class.manager_permission_roles)
+          cannot(%i[show], [FileSet, Hyrax::Resource], visibility: Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PRIVATE) unless current_user.role?(self.class.manager_permission_roles)
           cannot(%i[show], SolrDocument, visibility: 'osu') unless osu_allowed?
           cannot(%i[show], SolrDocument, visibility: 'uo') unless uo_allowed?
           cannot(%i[show], [ActiveFedora::Base, Hyrax::Resource], visibility: 'osu') unless osu_allowed?
@@ -35,6 +35,8 @@ module OregonDigital
         end
 
         def show_record?(record)
+          return true if record.visibility == Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC
+
           if Hyrax::ResourceStatus.new(resource: record).inactive?
             current_user.role?(self.class.admin_permission_roles) && in_depositors_collection?(record.edit_users)
           else
@@ -43,6 +45,8 @@ module OregonDigital
         end
 
         def read_doc?(solr_doc)
+          return true if solr_doc.visibility == Hydra::AccessControls::AccessRight::VISIBILITY_TEXT_VALUE_PUBLIC
+
           if solr_doc.suppressed?
             current_user.role?(self.class.admin_permission_roles) && in_depositors_collection?(solr_doc.edit_people)
           else
