@@ -26,6 +26,7 @@ RSpec.configure do |config|
     else
       Capybara.register_driver :headless_chrome do |app|
         options = Selenium::WebDriver::Chrome::Options.new
+        options.browser_version = ENV.fetch('CHROME_VERSION', '157')
         %w[headless window-size=1280x1280 disable-gpu].each { |arg| options.add_argument(arg) }
         Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
       end

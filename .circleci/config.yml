@@ -238,7 +238,7 @@ jobs:
             echo export TAG="$TAG" >> $BASH_ENV
             echo export DEPLOYED_VERSION="$DEPLOYED_VERSION" >> $BASH_ENV
       - setup_remote_docker:
-          version: docker23
+          docker_layer_caching: true
       - docker/check:
           registry: registry.library.oregonstate.edu
       - docker/pull:
