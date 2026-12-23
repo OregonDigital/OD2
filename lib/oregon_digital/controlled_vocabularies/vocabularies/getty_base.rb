@@ -8,12 +8,12 @@ module OregonDigital
         labels = find_all_labels(data)
         # Find an english label
         label = select_english_label(labels)
-        label.count.positive? ? label.first['content'] : data.first['identified_by'][0]['content']
+        label.count.positive? ? label.first['content'] : labels[0]['content']
       end
 
       def self.select_english_label(labels)
         labels.select do |label|
-          label['language'].any? { |t| t['id'].in? %i[http://vocab.getty.edu/language/en http://vocab.getty.edu/language/en-us] }
+          label['language'].any? { |t| t['id'].in? %i[http://vocab.getty.edu/language/en http://vocab.getty.edu/language/en-us] } unless label['language'].blank?
         end
       end
 
@@ -21,9 +21,9 @@ module OregonDigital
         # Find all possible labels
         data.first['identified_by'].select do |identifier|
           identifier['classified_as'].any? do |classification|
-            classification['id'] == 'http://vocab.getty.edu/term/type/Descriptor'
-          end
-        end
+            classification['id'] == 'http://vocab.getty.edu/aat/300404670'
+          end if identifier['classified_as'].present?
+        end if data.first['identified_by'].present?
       end
 
       def self.as_query(q)
