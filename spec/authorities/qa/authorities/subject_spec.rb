@@ -19,7 +19,7 @@ RSpec.describe Qa::Authorities::Subject do
   let(:ulan_request) { 'http://vocab.getty.edu/ulan/my_id.json' }
   let(:wikidata_request) { 'http://www.wikidata.org/entity/my_id' }
   let(:bne_authority_file_response) { [{ '@graph': ['@id': 'http://datos.bne.es/my_id', 'label': { '@language': 'es', '@value': 'mylabel' }] }.with_indifferent_access] }
-  let(:getty_response) { [{ 'identified_by': [{ 'classified_as': [{ 'id': 'http://vocab.getty.edu/term/type/Descriptor' }], 'content': 'mylabel', 'language': [{ 'id': 'http://vocab.getty.edu/language/en' }] }], 'id': 'http://vocab.getty.edu/aat/my_id' }.with_indifferent_access] }
+  let(:getty_response) { [{ 'identified_by': [{ 'classified_as': [{ 'id': 'http://vocab.getty.edu/aat/300404670' }], 'content': 'mylabel', 'language': [{ 'id': 'http://vocab.getty.edu/language/en' }] }], 'id': 'http://vocab.getty.edu/aat/my_id' }.with_indifferent_access] }
   let(:homosaurus_v3_response) { [{ 'skos:prefLabel': 'mylabel', '@id': 'http://homosaurus.org/v3/my_id' }.with_indifferent_access] }
   let(:homosaurus_v4_response) { [{ 'skos:prefLabel': { '@language': 'en', '@value': 'mylabel' }, '@id': 'http://homosaurus.org/v4/my_id' }.with_indifferent_access] }
   let(:loc_genre_forms_response) { [{ 'http://www.w3.org/2004/02/skos/core#prefLabel': [{ '@value': 'mylabel' }], '@id': 'http://id.loc.gov/authorities/genreForms/my_id' }.with_indifferent_access] }
@@ -32,7 +32,7 @@ RSpec.describe Qa::Authorities::Subject do
   let(:ons_osu_buildings_response) { { 'rdfs:label': { '@value': 'mylabel' }.with_indifferent_access, '@id': 'http://opaquenamespace.org/ns/osuBuildings/my_id' }.with_indifferent_access }
   let(:ons_people_response) { { 'rdfs:label': { '@value': 'mylabel' }.with_indifferent_access, '@id': 'http://opaquenamespace.org/ns/people/my_id' }.with_indifferent_access }
   let(:ons_subject_response) { { 'rdfs:label': { '@value': 'mylabel' }.with_indifferent_access, '@id': 'http://opaquenamespace.org/ns/subject/my_id' }.with_indifferent_access }
-  let(:ulan_response) { [{ 'identified_by': [{ 'classified_as': [{ 'id': 'http://vocab.getty.edu/term/type/Descriptor' }], 'content': 'mylabel', 'language': [{ 'id': 'http://vocab.getty.edu/language/en' }] }], 'id': 'http://vocab.getty.edu/ulan/my_id' }.with_indifferent_access] }
+  let(:ulan_response) { [{ 'identified_by': [{ 'classified_as': [{ 'id': 'http://vocab.getty.edu/aat/300404670' }], 'content': 'mylabel', 'language': [{ 'id': 'http://vocab.getty.edu/language/en' }] }], 'id': 'http://vocab.getty.edu/ulan/my_id' }.with_indifferent_access] }
   let(:wikidata_response) { [{ 'entities': { '123': { 'labels': { "#{I18n.locale}": { 'value': 'mylabel' } } } }, '@id': 'http://www.wikidata.org/entity/my_id' }.with_indifferent_access] }
 
   it { expect(repository_instance.label.call(bne_authority_file_response, OregonDigital::ControlledVocabularies::Vocabularies::BneAuthorityFile)).to eq 'mylabel' }

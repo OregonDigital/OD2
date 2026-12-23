@@ -5,7 +5,7 @@ module OregonDigital
     # Receives information pulled from the endpoint and can parse and generate queries
     class GettyUlan < GettyBase
       def self.expression
-        %r{^http:\/\/vocab.getty.edu\/ulan\/.*}
+        %r{^http(s)?:\/\/(vocab|data).getty.edu(\/vocab)?\/ulan\/.*}
       end
     end
   end
